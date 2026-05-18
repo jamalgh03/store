@@ -1,0 +1,114 @@
+<div class="cart-container">
+  <div class="cart-flex" *ngIf="cartItems.length > 0; else emptyCart">
+    <!-- Left side: Cart Items List -->
+    <div class="cart-items-section">
+      <div class="cart-item-card" *ngFor="let item of cartItems">
+        <img [src]="item.product.url" [alt]="item.product.name" class="cart-item-image" />
+        <div class="cart-item-info">
+          <h3 class="cart-item-title">{{ item.product.name }}</h3>
+          <p class="cart-item-price">{{ item.product.price | currency }}</p>
+          <div class="cart-item-actions">
+            <label for="quantity-{{item.product.id}}">Amount: </label>
+            <input 
+              id="quantity-{{item.product.id}}"
+              type="number" 
+              [(ngModel)]="item.quantity" 
+              (ngModelChange)="onQuantityChange(item, $event)" 
+              class="quantity-input" 
+              min="1" 
+              required />
+            
+            <button (click)="onRemoveItem(item)" class="btn-remove" title="Remove item">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cart-total-section">
+        <h2>Total: {{ totalPrice | currency }}</h2>
+      </div>
+    </div>
+    
+    <!-- Right side: Checkout Form -->
+    <div class="checkout-section">
+      <form #checkoutForm="ngForm" (ngSubmit)="onSubmit()" class="checkout-form" novalidate>
+        
+        <!-- Full Name field -->
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input 
+            type="text" 
+            id="fullName" 
+            name="fullName"
+            [(ngModel)]="fullName" 
+            #fullNameModel="ngModel"
+            required 
+            minlength="3" 
+            placeholder="(minimum 3 characters)"
+            class="form-control" />
+          <div *ngIf="fullNameModel.invalid && (fullNameModel.dirty || fullNameModel.touched)" class="error-msg">
+            <span *ngIf="fullNameModel.errors?.['required']">Full name is required.</span>
+            <span *ngIf="fullNameModel.errors?.['minlength']">Full name must be at least 3 characters.</span>
+          </div>
+        </div>
+        
+        <!-- Address field -->
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input 
+            type="text" 
+            id="address" 
+            name="address"
+            [(ngModel)]="address" 
+            #addressModel="ngModel"
+            required 
+            minlength="6" 
+            placeholder="(minimum 6 characters)"
+            class="form-control" />
+          <div *ngIf="addressModel.invalid && (addressModel.dirty || addressModel.touched)" class="error-msg">
+            <span *ngIf="addressModel.errors?.['required']">Address is required.</span>
+            <span *ngIf="addressModel.errors?.['minlength']">Address must be at least 6 characters.</span>
+          </div>
+        </div>
+        
+        <!-- Credit Card field -->
+        <div class="form-group">
+          <label for="creditCard">Credit card number</label>
+          <input 
+            type="text" 
+            id="creditCard" 
+            name="creditCard"
+            [(ngModel)]="creditCard" 
+            #creditCardModel="ngModel"
+            required 
+            pattern="[0-9]{16}" 
+            placeholder="(16-digit number)"
+            class="form-control" />
+          <div *ngIf="creditCardModel.invalid && (creditCardModel.dirty || creditCardModel.touched)" class="error-msg">
+            <span *ngIf="creditCardModel.errors?.['required']">Credit card number is required.</span>
+            <span *ngIf="creditCardModel.errors?.['pattern']">Credit card must be exactly 16 digits.</span>
+          </div>
+        </div>
+        
+        <p class="privacy-note">We'll never share your payment details with anyone else.</p>
+        
+        <button 
+          type="submit" 
+          [disabled]="checkoutForm.invalid" 
+          class="btn btn-primary btn-submit">
+          Submit
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart-container">
+      <div class="empty-cart-icon">🛒</div>
+      <h2>Your cart is empty!</h2>
+      <p>Add some products to your cart and make them happy.</p>
+      <a routerLink="/" class="btn btn-primary">Go to shopping</a>
+    </div>
+  </ng-template>
+</div>

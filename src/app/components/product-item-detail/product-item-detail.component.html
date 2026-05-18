@@ -1,0 +1,31 @@
+<div class="product-detail-container" *ngIf="product; else notFound">
+  <div class="product-detail-flex">
+    <div class="product-detail-left">
+      <img [src]="product.url" [alt]="product.name" class="detail-image" />
+    </div>
+    
+    <div class="product-detail-right">
+      <h2 class="detail-title">{{ product.name }}</h2>
+      <p class="detail-price">{{ product.price | currency }}</p>
+      <p class="detail-description">{{ product.description }}</p>
+      
+      <div class="detail-actions">
+        <select [(ngModel)]="selectedQuantity" class="quantity-select">
+          <option *ngFor="let qty of quantities" [value]="qty">{{ qty }}</option>
+        </select>
+        
+        <button (click)="onAddToCart()" class="btn btn-primary btn-add-to-cart">Add to cart</button>
+        
+        <a routerLink="/" class="back-link">← Back to product list</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found-container">
+    <h2>Product Not Found</h2>
+    <p>We couldn't find the product you were looking for.</p>
+    <a routerLink="/" class="btn btn-primary">Back to product list</a>
+  </div>
+</ng-template>
